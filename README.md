@@ -1,7 +1,7 @@
 #  MeteoSimple - App Meteo Flask by Marco Clementi
 
 **Progetto Flask**  
-Versione ottimizzata del mio vecchio progetto MeteoApp, con miglioramenti nell'architettura e funzionalità aggiuntive.
+Versione ottimizzata del mio vecchio progetto MeteoApi, con miglioramenti nell'architettura e funzionalità aggiuntive.
 
 ---
 
