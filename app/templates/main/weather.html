@@ -1,0 +1,60 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Meteo {{ weather.city_name }} - MeteoSimple{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="{{ url_for('main.dashboard') }}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Torna alla Dashboard
+    </a>
+</div>
+
+<!-- Scheda Meteo -->
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    <h1><i class="bi bi-geo-alt-fill text-primary"></i> {{ weather.city_name }}</h1>
+                    <p class="text-muted">{{ weather.timestamp }}</p>
+                </div>
+
+                <!-- Temperatura Principale -->
+                <div class="text-center mb-4 p-4 bg-light rounded">
+                    <img src="https://openweathermap.org/img/wn/{{ weather.icon }}@4x.png" 
+                         alt="{{ weather.description }}">
+                    <h1 class="display-1">{{ weather.temperature }}°C</h1>
+                    <h4>{{ weather.description }}</h4>
+                    <p>Percepita: <strong>{{ weather.feels_like }}°C</strong></p>
+                </div>
+
+                <!-- Dettagli -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="card bg-info text-white">
+                            <div class="card-body text-center">
+                                <h5><i class="bi bi-droplet-fill"></i> Umidità relativa</h5>
+                                <h2>{{ weather.humidity }}%</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card bg-primary text-white">
+                            <div class="card-body text-center">
+                                <h5><i class="bi bi-wind"></i> Vento attuale</h5>
+                                <h2>{{ weather.wind_speed }} m/s</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('main.dashboard') }}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-search"></i> Cerca un'altra città
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Storico - MeteoSimple{% endblock %}
+
+{% block content %}
+<h1 class="mb-4"><i class="bi bi-clock-history"></i> Storico Ricerche</h1>
+
+{% if searches %}
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Città</th>
+                            <th>Temperatura</th>
+                            <th>Descrizione</th>
+                            <th>Data</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for search in searches %}
+                            <tr>
+                                <td><strong>{{ search.city_name }}</strong></td>
+                                <td><span class="badge bg-primary">{{ search.temperature }}°C</span></td>
+                                <td>{{ search.description }}</td>
+                                <td><small>{{ search.searched_at }}</small></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="alert alert-info mt-3">
+                <i class="bi bi-info-circle-fill"></i> Mostrando le ultime 20 ricerche
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="text-center py-5">
+        <i class="bi bi-clock-history text-muted" style="font-size: 4rem;"></i>
+        <h3 class="mt-3">Nessuna ricerca nello storico</h3>
+        <a href="{{ url_for('main.dashboard') }}" class="btn btn-primary btn-lg mt-3">
+            <i class="bi bi-search"></i> Cerca Meteo
+        </a>
+    </div>
+{% endif %}
+{% endblock %}

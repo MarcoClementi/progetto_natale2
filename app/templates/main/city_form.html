@@ -1,0 +1,47 @@
+{% extends 'base/base.html' %}
+
+{% block title %}{% if city %}Modifica{% else %}Aggiungi{% endif %} Città{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header {% if city %}bg-primary{% else %}bg-success{% endif %} text-white">
+                <h4 class="mb-0">
+                    {% if city %}
+                        <i class="bi bi-pencil-fill"></i> Modifica Città
+                    {% else %}
+                        <i class="bi bi-plus-circle"></i> Aggiungi Città
+                    {% endif %}
+                </h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Nome Città *</label>
+                        <input type="text" class="form-control" name="city_name" 
+                               value="{% if city %}{{ city.city_name }}{% endif %}" 
+                               placeholder="Es: Milano" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Note (opzionale)</label>
+                        <textarea class="form-control" name="notes" rows="3"
+                                  placeholder="Aggiungi note...">{% if city %}{{ city.notes }}{% endif %}</textarea>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn {% if city %}btn-primary{% else %}btn-success{% endif %} btn-lg">
+                            <i class="bi bi-{% if city %}check{% else %}plus{% endif %}-circle-fill"></i>
+                            {% if city %}Salva{% else %}Aggiungi{% endif %}
+                        </button>
+                        <a href="{{ url_for('main.cities') }}" class="btn btn-outline-secondary">
+                            Annulla
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

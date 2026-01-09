@@ -1,0 +1,100 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Dashboard - MeteoSimple{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">
+    <i class="bi bi-speedometer2"></i> Dashboard
+    <small class="text-muted">Ciao come sarà il tempo {{ current_user.username }}? </small>
+</h1>
+
+<!-- Form Ricerca Meteo -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h4><i class="bi bi-search"></i> Cerca il Meteo</h4>
+        <form action="{{ url_for('main.search_weather') }}" method="POST">
+            <div class="input-group input-group-lg">
+                <span class="input-group-text"><i class="bi bi-geo-alt-fill"></i></span>
+                <input type="text" class="form-control" name="city" 
+                       placeholder="Inserisci città (es: Milano, London...)" required>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-cloud-sun-fill"></i> Cerca
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Le Mie Città -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-geo-alt-fill"></i> Le Mie Città</h5>
+            </div>
+            <div class="card-body">
+                {% if cities %}
+                    <div class="list-group">
+                        {% for city in cities[:5] %}
+                            <div class="list-group-item">
+                                <strong>{{ city.city_name }}</strong>
+                                {% if city.notes %}
+                                    <br><small class="text-muted">{{ city.notes }}</small>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                    {% if cities|length > 5 %}
+                        <div class="text-center mt-3">
+                            <a href="{{ url_for('main.cities') }}" class="btn btn-sm btn-outline-primary">
+                                Vedi tutte ({{ cities|length }})
+                            </a>
+                        </div>
+                    {% endif %}
+                {% else %}
+                    <div class="text-center py-3">
+                        <p class="text-muted">Nessuna città salvata</p>
+                        <a href="{{ url_for('main.add_city') }}" class="btn btn-primary">
+                            <i class="bi bi-plus-circle"></i> Aggiungi Città
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Ricerche Recenti -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-clock-history"></i> Ricerche Recenti</h5>
+            </div>
+            <div class="card-body">
+                {% if recent_searches %}
+                    <div class="list-group">
+                        {% for search in recent_searches %}
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between">
+                                    <strong>{{ search.city_name }}</strong>
+                                    <span class="badge bg-primary">{{ search.temperature }}°C</span>
+                                </div>
+                                <small class="text-muted">{{ search.description }}</small>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <div class="text-center mt-3">
+                        <p class="mb-0"><strong>Totale ricerche:</strong> {{ total_searches }}</p>
+                        <a href="{{ url_for('main.history') }}" class="btn btn-sm btn-outline-info mt-2">
+                            Vedi Storico
+                        </a>
+                    </div>
+                {% else %}
+                    <div class="text-center py-3">
+                        <p class="text-muted">Nessuna ricerca ancora</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
